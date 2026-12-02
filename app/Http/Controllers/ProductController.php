@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CategoryProduct;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -20,7 +20,7 @@ class ProductController extends Controller
     {
         return view('pages.product.addProduct', [
             'produk' => new Product(),
-            'kategori' => DB::table('category_product')->orderBy('category_name')->get(),
+            'kategori' => CategoryProduct::orderBy('category_name')->get(),
         ]);
     }
 
@@ -56,5 +56,38 @@ class ProductController extends Controller
             'min' => ':attribute tidak boleh kurang dari 0.',
             'id_category.exists' => 'Kategori yang dipilih tidak tersedia.',
         ];
+    }
+
+    public function show(string $id): View
+    {
+        return view('pages.product.detail', [
+            'produk' => Product::findOrFail($id),
+        ]);
+    }
+
+    public function edit(string $id): View
+    {
+        return view('pages.product.edit', [
+            'produk' => Product::findOrFail($id),
+            'kategori' => CategoryProduct::orderBy('category_name')->get(),
+        ]);
+    }
+
+    public function update(string $id, Request $request): RedirectResponse
+    {
+        $produk = Product::findOrFail($id);
+        $data = $request->validate($this->rules(), $this->messages());
+        $produk->update($data);
+
+        return redirect()->route('product.index')
+            ->with('message', 'Data Berhasil Diupdate');
+    }
+
+    public function destroy(string $id): RedirectResponse
+    {
+        Product::findOrFail($id)->delete();
+
+        return redirect()->route('product.index')
+            ->with('message', 'Data Berhasil Dihapus');
     }
 }
