@@ -4,6 +4,9 @@
     <a href="{{ route('product.create') }}" class="btn btn-primary mb-3">
         Tambah Data
     </a>
+    @if (session('message'))
+        <div class="alert alert-success">{{ session('message') }}</div>
+    @endif
     <div class="table-responsive">
         <table class="table table-striped table-bordered align-middle">
             <thead>
@@ -15,7 +18,7 @@
             <tbody>
                 @forelse ($data_produk as $item)
                     <tr>
-                        <th>{{ $loop->iteration }}</th>
+                        <th>{{ $data_produk->firstItem() + $loop->index }}</th>
                         <td>{{ $item->name_product }}</td>
                         <td>{{ $item->stock_product }}</td>
                         <td>Rp. {{ number_format($item->price_product, 0, ',', '.') }}</td>
@@ -31,4 +34,8 @@
             </tbody>
         </table>
     </div>
+    <p>Halaman {{ $data_produk->currentPage() }} |
+        Jumlah Data {{ $data_produk->total() }} |
+        Data Per Halaman {{ $data_produk->perPage() }}</p>
+    {{ $data_produk->links('pagination::bootstrap-5') }}
 @endsection

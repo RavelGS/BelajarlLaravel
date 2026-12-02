@@ -27,3 +27,5 @@ Route::get('/product', [ProductController::class, 'index'])
     ->name('product.index');
 Route::get('/product/addProduct', [ProductController::class, 'addProduct'])
     ->name('product.create');
+Route::post('/product', [ProductController::class, 'store'])
+    ->name('product.store');
