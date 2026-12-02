@@ -19,10 +19,11 @@ Route::get('/about', function () {
 
 Route::view('/contact', 'pages.contact');
 
-// Satu controller dapat memiliki beberapa method
-Route::get('/product', [ProductController::class, 'getProduct']);
-Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
-
 Route::get('/sapa', [SapaController::class, 'index']);
 
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+
+Route::get('/product', [ProductController::class, 'index'])
+    ->name('product.index');
+Route::get('/product/addProduct', [ProductController::class, 'addProduct'])
+    ->name('product.create');

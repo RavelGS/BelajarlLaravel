@@ -2,25 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Product;
+use Illuminate\Contracts\View\View;
 
 class ProductController extends Controller
 {
-    // Menampilkan halaman daftar produk
-    public function getProduct()
+    public function index(): View
     {
-        $data = [
-            'sName'    => 'Toko Modar Jaya Abadi Putra',
-            'sAddress' => 'Jl. Kertanegara No. 4, RT.6/RW.1',
-            'sStatus'  => '-1 Balls',
-        ];
+        $data_produk = Product::orderByDesc('id_product')->get();
 
-        return view('pages.product', $data);
+        return view('pages.product.show', ['data_produk' => $data_produk]);
     }
 
-    // Menampilkan halaman tambah produk
-    public function addProduct()
+    public function addProduct(): View
     {
-        return view('pages.addProduct');
+        return view('pages.product.addProduct');
     }
 }
