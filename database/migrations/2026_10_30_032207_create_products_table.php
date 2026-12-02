@@ -11,8 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // perintah untuk membuat tabel products
         Schema::create('products', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_product');
+            $table->string('name_product', 150);
+            $table->integer('stock_product');
+            $table->integer('price_product');
+            $table->text('desc_product');
+            $table->integer('id_category');
             $table->timestamps();
         });
     }

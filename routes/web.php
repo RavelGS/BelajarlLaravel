@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SapaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,10 +23,6 @@ Route::view('/contact', 'pages.contact');
 Route::get('/product', [ProductController::class, 'getProduct']);
 Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
 
-use App\Http\Controllers\SapaController;
-
 Route::get('/sapa', [SapaController::class, 'index']);
-
-use App\Http\Controllers\MahasiswaController;
 
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
