@@ -13,7 +13,14 @@ class ProductController extends Controller
     public function index(): View
     {
         $data_produk = Product::orderByDesc('id_product')->paginate(10);
-        return view('pages.product.show', compact('data_produk'));
+        return view('pages.product.show', [
+            'data_produk' => $data_produk,
+            'toko' => [
+                'nama' => 'Everything Cemani',
+                'alamat' => 'Jl. Amba, Ngawi Timur',
+                'status' => 'Single',
+            ],
+        ]);
     }
 
     public function addProduct(): View
