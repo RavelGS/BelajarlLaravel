@@ -20,3 +20,8 @@ Route::get('/products/{id}', [ProductApiController::class, 'show'])->name('api.p
 // 3. Endpoint REST API Kategori Produk (Tabel category_product - Model CategoryProduct)
 Route::get('/categories', [CategoryApiController::class, 'index'])->name('api.categories.index');
 Route::get('/categories/{id}', [CategoryApiController::class, 'show'])->name('api.categories.show');
+
+// 4. Endpoint CRUD REST API menggunakan Route::apiResource (Modul 13)
+Route::apiResource('products', ProductApiController::class);
+Route::apiResource('categories', CategoryApiController::class);
+
