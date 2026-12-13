@@ -8,4 +8,9 @@ class CategoryProduct extends Model
 {
     protected $table = 'category_product';
     protected $primaryKey = 'id_category';
+
+    protected $fillable = [
+        'category_name',
+        'description'
+    ];
 }
